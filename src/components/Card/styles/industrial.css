@@ -1,0 +1,251 @@
+/* 未来工业风风格样式 */
+:root {
+    --primary-glow-color: #662034; /* 深紫红色 */
+    --secondary-glow-color: #76BBB8; /* 青绿色 */
+    --background-color: #202127; /* 深黑色 */
+  }
+  
+  .card-container.industrial {
+    perspective: 1500px;
+  }
+  
+  .card-container.industrial .card {
+    width: 350px; /* 调整为与其他风格一致 */
+    height: 565px; /* 调整为与其他风格一致 */
+    background-color: var(--background-color);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    border: 1px solid rgba(102, 32, 52, 0.3);
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+  }
+  
+  .card-container.industrial .card:hover {
+    transform: rotateY(5deg) rotateX(10deg) scale(1.05);
+    box-shadow: 0 20px 70px rgba(102, 32, 52, 0.2);
+  }
+  
+  /* 新背景: 粒子星尘 */
+  .card-container.industrial .particle-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  
+  .card-container.industrial .particle {
+    position: absolute;
+    background: var(--secondary-glow-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: drift 15s infinite linear;
+  }
+  
+  @keyframes drift {
+    from {
+      transform: translateY(0px) translateX(0px);
+      opacity: 0.8;
+    }
+    to {
+      transform: translateY(-100px) translateX(20px);
+      opacity: 0;
+    }
+  }
+  
+  /* 内容区域 */
+  .card-container.industrial .card-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+  }
+  
+  /* 顶部 Logo 区域 */
+  .card-container.industrial .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .card-container.industrial .ieee-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-glow-color);
+    text-shadow: 0 0 8px var(--primary-glow-color), 0 0 12px var(--primary-glow-color);
+    animation: breathe-glow 4s infinite ease-in-out;
+  }
+  
+  @keyframes breathe-glow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+  
+  .card-container.industrial .card-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  /* 核心视觉区域 */
+  .card-container.industrial .core-visual {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* 能量核心 */
+  .card-container.industrial .energy-core {
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px var(--primary-glow-color),
+                0 0 50px var(--primary-glow-color);
+    animation: core-pulse 2s infinite ease-in-out;
+    position: absolute;
+    z-index: 12;
+  }
+  
+  @keyframes core-pulse {
+    0%, 100% { transform: scale(0.9); }
+    50% { transform: scale(1.1); }
+  }
+  
+  /* 约束环 */
+  .card-container.industrial .containment-ring {
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(118, 187, 184, 0.3);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 11;
+  }
+  
+  .card-container.industrial .containment-ring::before, 
+  .card-container.industrial .containment-ring::after {
+    content: '';
+    position: absolute;
+    top: -2px; 
+    left: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--secondary-glow-color);
+    animation: ring-rotate 8s linear infinite;
+  }
+  
+  .card-container.industrial .containment-ring::after {
+    border-top-color: transparent;
+    border-bottom-color: var(--secondary-glow-color);
+    animation-direction: reverse;
+    animation-duration: 6s;
+  }
+  
+  @keyframes ring-rotate {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* 电弧 SVG */
+  .card-container.industrial .arc-container {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    z-index: 15;
+  }
+  
+  .card-container.industrial .arc-container path {
+    fill: none;
+    stroke: var(--secondary-glow-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px var(--secondary-glow-color));
+    opacity: 0;
+    animation: arc-fade 0.5s ease-out;
+  }
+  
+  @keyframes arc-fade {
+    0% { opacity: 1; stroke-width: 2; }
+    100% { opacity: 0; stroke-width: 0.5; }
+  }
+  
+  /* 底部信息区域 */
+  .card-container.industrial .footer-info {
+    text-align: center;
+  }
+  
+  .card-container.industrial .status-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    height: 20px;
+    margin: 0 auto 15px;
+  }
+  
+  .card-container.industrial .status-bar {
+    width: 4px;
+    background-color: var(--secondary-glow-color);
+    animation: equalize 1.5s infinite ease-in-out;
+  }
+  
+  .card-container.industrial .status-bar:nth-child(1) { animation-delay: 0s; }
+  .card-container.industrial .status-bar:nth-child(2) { animation-delay: 0.2s; }
+  .card-container.industrial .status-bar:nth-child(3) { animation-delay: 0.4s; }
+  .card-container.industrial .status-bar:nth-child(4) { animation-delay: 0.1s; }
+  .card-container.industrial .status-bar:nth-child(5) { animation-delay: 0.3s; }
+  
+  @keyframes equalize {
+    0%, 100% { height: 2px; }
+    50% { height: 15px; }
+  }
+  
+  .card-container.industrial .user-info .name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+  
+  .card-container.industrial .user-info .id {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Russo One', sans-serif;
+  }
+  
+  .card-container.industrial .slogan {
+    font-size: 10px;
+    font-family: 'Russo One', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 20px;
+    animation: slogan-glow 4s infinite ease-in-out;
+  }
+  
+  @keyframes slogan-glow {
+    0%, 100% {
+      opacity: 0.6;
+      text-shadow: 0 0 2px rgba(118, 187, 184, 0.5);
+    }
+    50% {
+      opacity: 1;
+      text-shadow: 0 0 5px var(--secondary-glow-color);
+    }
+  }

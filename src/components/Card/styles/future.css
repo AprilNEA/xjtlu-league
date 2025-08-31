@@ -1,0 +1,183 @@
+/* 未来科技感风格样式 */
+.card-container.future {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .card-container.future .card {
+    position: relative;
+    width: 350px; /* 调整为与其他风格一致 */
+    height: 565px; /* 调整为与其他风格一致 */
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    transition: transform 0.5s ease;
+  }
+  
+  .card-container.future .card:hover {
+    transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+  }
+  
+  /* 动态渐变背景 */
+  .card-container.future .dynamic-gradient-bg {
+    background: linear-gradient(135deg, #ffc72c, #8a2be2, #1e90ff);
+    background-size: 400% 400%;
+    animation: gradient-flow 15s ease infinite;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  @keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  /* 液态玻璃效果 */
+  .card-container.future .liquid-glass {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease-in-out;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  }
+  
+  /* 液态玻璃形状动画 */
+  .card-container.future .shape1 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    right: -50px;
+    animation: morph 20s ease-in-out infinite;
+  }
+  
+  .card-container.future .shape2 {
+    width: 250px;
+    height: 250px;
+    bottom: 80px;
+    left: -80px;
+    animation: morph 25s ease-in-out infinite reverse;
+  }
+  
+  .card-container.future .shape3 {
+    width: 150px;
+    height: 150px;
+    bottom: 25%;
+    left: 25%;
+    animation: morph 18s ease-in-out infinite;
+  }
+  
+  @keyframes morph {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg) scale(1.1); }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(360deg) scale(1); }
+  }
+  
+  /* 内部光线粒子效果 */
+  .card-container.future .light-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: rgba(220, 180, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(220, 180, 255, 0.8);
+    animation: particle-roam 10s linear infinite;
+  }
+  
+  .card-container.future .particle1 { animation-duration: 8s; animation-delay: 0s; }
+  .card-container.future .particle2 { animation-duration: 12s; animation-delay: -3s; }
+  .card-container.future .particle3 { animation-duration: 10s; animation-delay: -6s; }
+  .card-container.future .particle4 { animation-duration: 9s; animation-delay: -1s; }
+  .card-container.future .particle5 { animation-duration: 15s; animation-delay: -5s; }
+  
+  @keyframes particle-roam {
+    0% { transform: translate(20px, 50px) scale(0.8); opacity: 0.7; }
+    25% { transform: translate(120px, 100px) scale(1); opacity: 1; }
+    50% { transform: translate(80px, 20px) scale(0.6); opacity: 0.5; }
+    75% { transform: translate(40px, 150px) scale(1.1); opacity: 0.9; }
+    100% { transform: translate(20px, 50px) scale(0.8); opacity: 0.7; }
+  }
+  
+  /* 卡片内容层 */
+  .card-container.future .card-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 32px;
+    color: white;
+  }
+  
+  /* 左上角图标 */
+  .card-container.future .icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .card-container.future .icon svg {
+    width: 100%;
+    height: 100%;
+    color: white;
+  }
+  
+  /* 信息区域 */
+  .card-container.future .info-section {
+    margin-top: 32px;
+    flex-grow: 1;
+  }
+  
+  .card-container.future .info-panel {
+    position: relative;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  
+  .card-container.future .club-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(to right, white, #d1d5db);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .card-container.future .member-name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  
+  .card-container.future .member-id-label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+  
+  /* 底部 Slogan */
+  .card-container.future .slogan {
+    text-align: center;
+    font-weight: 500;
+    font-size: 14px;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    font-family: 'Poppins', sans-serif;
+  }

@@ -1,0 +1,149 @@
+/* 复古极客风格样式 */
+.card-container.retro {
+    perspective: 1000px;
+  }
+  
+  .card-container.retro .card {
+    background-color: #2F53D6; /* 宝蓝色 */
+    width: 350px; /* 调整为与keystone一致 */
+    height: 565px; /* 调整为与keystone一致 */
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #5A7FFF;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  
+  .card-container.retro:hover .card {
+    transform: rotateY(10deg) rotateX(5deg);
+  }
+  
+  /* CRT屏幕扫描线效果 */
+  .card-container.retro .card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.03) 50%, rgba(0,0,0,0.05) 50%);
+    background-size: 100% 4px;
+    opacity: 0.5;
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+  }
+  
+  @keyframes scanline {
+    from { background-position-y: 0; }
+    to { background-position-y: 200px; }
+  }
+  
+  /* 像素化图形的噪点效果 */
+  .pixel-art.retro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+  }
+  
+  .pixel-art.retro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    animation: noise 0.5s steps(2) infinite;
+  }
+  
+  @keyframes noise {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(2px, 2px); }
+    100% { transform: translate(-2px, -2px); }
+  }
+  
+  /* 动画定义 */
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  
+  .cursor.retro { 
+    animation: cursor-blink 1.5s infinite; 
+  }
+  
+  /* UI窗口轻微抖动/闪烁 */
+  @keyframes window-glitch {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    75% { transform: translate(-1px, -1px); }
+  }
+  
+  .window-1.retro { 
+    animation: window-glitch 4s steps(1) infinite; 
+  }
+  
+  .window-2.retro { 
+    animation: window-glitch 5s steps(1) infinite reverse; 
+  }
+  
+  /* CPU核心脉冲发光 */
+  @keyframes cpu-pulse {
+    0%, 100% { filter: drop-shadow(0 0 1px white); }
+    50% { filter: drop-shadow(0 0 3px white); }
+  }
+  
+  .cpu.retro { 
+    animation: cpu-pulse 2.5s infinite; 
+  }
+  
+  /* 复古极客特有的样式 */
+  .logo.retro {
+    width: 56px;
+    height: 56px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+  }
+  
+  .info-panel.retro {
+    color: white;
+    text-align: right;
+  }
+  
+  .info-panel.retro .label {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  
+  .info-panel.retro .value {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .slogan.retro {
+    color: white;
+    font-size: 10px;
+    text-align: right;
+  }
+  
+  .slogan.retro p {
+    margin: 0;
+    line-height: 1.2;
+  }
+  
+  /* 确保字体使用Press Start 2P */
+  .card-container.retro {
+    font-family: 'Press Start 2P', cursive;
+  }
