@@ -1,4 +1,17 @@
 'use client';
+/**
+ * Props:
+ *   - name: 用户名
+ *   - id: 用户ID
+ *   - className: 风格类名
+ *              - keystone: 合并卡
+ *              - retro: 科协
+ *              - tech: SIA
+ *              - future: iOS Club
+ *              - industrial: IEEE
+ * 
+ * 主要依赖 CSS 动画和 useEffect 钩子实现动态效果。
+ */
 
 import { useEffect, useRef } from 'react';
 import './styles/keystone.css';
